@@ -19,21 +19,21 @@
 // 1
 // 11
 
-void
-each (int array[], int size, GClosure *closure) {
-  int i;
+static void
+each (const int array[], gsize size, GClosure *closure) {
+  gsize i;
   GValue value = G_VALUE_INIT;
  
+  g_value_init (&value, G_TYPE_INT);
   for (i=0; i<size; ++i) {
-    g_value_init (&value, G_TYPE_INT);
     g_value_set_int (&value, array[i]);
     g_closure_invoke (closure, NULL, 1, &value, NULL);
-    g_value_unset (&value);
   }
+  g_value_unset (&value);
 }
 
 static void
-int_print (int x) {
+int_print (int x, gpointer user_data) {
   g_print ("%d\n", x);
 }
 
@@ -43,8 +43,13 @@ main (int argc, char **argv) {
   int a[] = {2,0,2,3,1,11};
 
   closure = g_cclosure_new (G_CALLBACK (int_print), NULL, NULL);
+  g_closure_ref (closure);
+  g_closure_sink (closure);
   g_closure_set_marshal (closure, g_cclosure_marshal_generic);
-  each (a, sizeof(a)/sizeof(int), closure);
+
+  each (a,  G_N_ELEMENTS (a), closure);
+
+  g_closure_unref (closure);
 
   return 0;
 }

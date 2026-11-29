@@ -11,11 +11,11 @@
     <property name="default-height">400</property>
     <child>
       <object class="GtkBox">
-        <property name="orientation">GTK_ORIENTATION_VERTICAL</property>
+        <property name="orientation">vertical</property>
         <child>
           <object class="GtkLabel">
             <binding name="label">
-              <lookup name="text">
+              <lookup name="text" type="GtkEntryBuffer">
                 buffer
               </lookup>
             </binding>
