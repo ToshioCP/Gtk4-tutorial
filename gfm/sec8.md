@@ -92,10 +92,10 @@ tfe_text_view_new (void) {
 - The name "TfeTextView" is composed of two parts: "Tfe" and "TextView."
 "Tfe" serves as the prefix (or namespace), while "TextView" represents the object name.
 - There are three different identifier patterns.
-TfeTextView (camel case), tfe\_text\_view (this is used for functions) and TFE\_TEXT\_VIEW (This is used to cast an object to TfeTextView).
+TfeTextView (camel case), `tfe_text_view` (this is used for functions) and `TFE_TEXT_VIEW` (This is used to cast an object to TfeTextView).
 - First, define the `TFE_TYPE_TEXT_VIEW` macro as `tfe_text_view_get_type()`.
-Macro names follow the pattern (prefix)\_TYPE\_(object) and are written in uppercase.
-The replacement text is always (prefix)\_(object)\_get\_type () and are written in lower case.
+Macro names follow the pattern `(prefix)_TYPE_(object)` and are written in uppercase.
+The replacement text is always `(prefix)_(object)_get_type ()` and are written in lower case.
 This definition must be put before `G_DECLARE_FINAL_TYPE` macro.
 - The arguments of `G_DECLARE_FINAL_TYPE` macro are the child class name in camel case, lower case with underscore, prefix (upper case),
 object (upper case with underscore) and parent class name (camel case).
@@ -113,26 +113,26 @@ Notice this is not a pointer but the object itself.
 The second member and later are members of the child object.
 TfeTextView structure has a pointer to a GFile instance as a member.
 - `G_DEFINE_FINAL_TYPE` macro.
-The arguments are the child object name in camel case, lower case with underscore and parent object type (prefix)\_TYPE\_(module).
+The arguments are the child object name in camel case, lower case with underscore and parent object type `(prefix)_TYPE_(module)`.
 This macro is mainly used to register the new class to the type system.
 The type system is a base system of GObject.
 Every class has its own type.
 The types of GObject, GtkWidget and TfeTextView are `G_TYPE_OBJECT`, `GTK_TYPE_WIDGET` and `TFE_TYPE_TEXT_VIEW` respectively.
 For example, `TFE_TYPE_TEXT_VIEW` is a macro and it is expanded to a function `tfe_text_view_get_type()`.
 It returns a unique GType identifier representing the type within the GObject.
-- The instance init function `tfe_text_view_init` is called when the instance is created.
+- The instance init function `tfe_text_view_init ()` is called when the instance is created.
 It is the same as a constructor in other object oriented languages.
-- The class init function `tfe_text_view_class_init` is called when the class is created.
-- Some public functions can be located between `tfe_text_view_class_init` and `tfe_text_view_new` functions.
+- The class init function `tfe_text_view_class_init ()` is called when the class is created.
+- Some public functions can be located between `tfe_text_view_class_init ()` and `tfe_text_view_new ()` functions.
 Public functions are open to other instances and they can be called anywhere in the program.
 They are the same as public method in other object oriented languages.
 The variable `tv` contains a pointer to the TfeTextView object (C structure).
 It has a member `file` and it is pointed to by `tv->file`.
-- TfeTextView instance creation function is `tfe_text_view_new`.
-Its name is (prefix)\_(object)\_new.
-It uses `g_object_new` function to create the instance.
-The arguments are (prefix)\_TYPE\_(object), a list to initialize properties and NULL.
-NULL is the end mark of the property list.
+- TfeTextView instance creation function is `tfe_text_view_new ()`.
+Its name is `(prefix)_(object)_new`.
+It uses `g_object_new ()` function to create the instance.
+The arguments are `(prefix)_TYPE_(object)`, a list to initialize properties and `NULL`.
+`NULL` is the end mark of the property list.
 No property is initialized here.
 And the return value is cast to GtkWidget.
 
@@ -149,9 +149,9 @@ After you finish editing, you click on the close button of the window and quit t
 The editor updates files just before the window closes.
 
 GtkWindow emits the "close-request" signal when the close button is clicked.
-We will connect the signal and the handler `before_close`.
+We will connect the signal and the handler `before_close ()`.
 (A handler is a C function which is connected to a signal.)
-The function `before_close` is called when the signal "close-request" is emitted.
+The function `before_close ()` is called when the signal "close-request" is emitted.
 
 ```C
 g_signal_connect (win, "close-request", G_CALLBACK (before_close), NULL);
@@ -159,9 +159,9 @@ g_signal_connect (win, "close-request", G_CALLBACK (before_close), NULL);
 
 The signal "close-request" is defined on the GtkWindow class and it is inherited by the descendant classes.
 The first argument `win` is a GtkApplicationWindow, which is the child class of the GtkWindow class.
-The macro `g_signal_connect` connects the "close-request" signal to the `before_close` handler.
+The macro `g_signal_connect ()` connects the "close-request" signal to the `before_close ()` handler.
 The handler needs `G_CALLBACK` cast.
-The `before_close` function is as follows.
+The `before_close ()` function is as follows.
 
 ```c
 static gboolean
@@ -198,21 +198,21 @@ before_close (GtkWindow *win, GtkWidget *nb) {
 
 The numbers on the left are line numbers.
 
-- 15: The number of note book pages is assigned to `n`.
-- 16-29: For loop with regard to the index to each page.
-- 17-19: `scr`, `tv` and `file` hold the pointers to the GtkScrolledWindow, TfeTextView and GFile.
-The function `tfe_text_view_get_file` returns the pointer to the GFile instance that `tv` holds.
+- 14: The number of note book pages is assigned to `n`.
+- 15-28: For loop with regard to the index to each page.
+- 16-18: `scr`, `tv` and `file` hold the pointers to the GtkScrolledWindow, TfeTextView and GFile.
+The function `tfe_text_view_get_file ()` returns the pointer to the GFile instance that `tv` holds.
 The GFile instance is owned by `tv`.
 The function will be shown later.
-- 20-22: `tb` holds a pointer to the GtkTextBuffer of the TfeTextView.
-The function `gtk_text_buffer_get_bounds` assigns the start and end iterators of the buffer to `start_iter` and `end_iter` respectively.
+- 19-21: `tb` holds a pointer to the GtkTextBuffer of the TfeTextView.
+The function `gtk_text_buffer_get_bounds ()` assigns the start and end iterators of the buffer to `start_iter` and `end_iter` respectively.
 An iterator represents a specific position within the buffer.
-Then, `gtk_text_buffer_get_text` returns the text between `start_iter` and `end_iter`, which encompasses the entire content of the buffer.
-- 23-26: The text is saved to the file.
+Then, `gtk_text_buffer_get_text ()` returns the text between `start_iter` and `end_iter`, which encompasses the entire content of the buffer.
+- 22-25: The text is saved to the file.
 If it fails, error messages are displayed.
 The GError instance must be freed and the pointer `err` needs to be NULL for the next run in the loop.
-- 27: `contents` are freed.
-- 28: GFile is no longer needed. The function `tfe_tet_view_set_file` decrements the reference count of the GFile within `tv` and replaces it with a new GFile or NULL.
+- 26: `contents` are freed.
+- 27: GFile is no longer needed. The function `tfe_tet_view_set_file ()` decrements the reference count of the GFile within `tv` and replaces it with a new GFile or `NULL`.
 Reference counts will be explained in a later section ([section 11](sec11.md)).
 When the reference count reaches zero, the GFile instance is automatically destroyed.
 
@@ -370,12 +370,12 @@ main (int argc, char **argv) {
 }
 ```
 
-- 25-33: The function `tfe_text_view_set_file` decreases the reference count of `tv->file` by one (`g_object_unref`).
+- 25-33: The function `tfe_text_view_set_file ()` decreases the reference count of `tv->file` by one (`g_object_unref ()`) if `tv->file` is not `NULL`.
 This means `tv` releases the GFile instance ownership.
-Then, the function replaces `tv->file` with the new GFile `f` or NULL.
+Then, the function replaces `tv->file` with the new GFile `f` or `NULL`.
 If it is a GFile, the function increases the reference count of `f` by one and `tv` gets the ownership of `f`.
 For reference count, see [Section 11](sec11.md) for further information.
-- 131: The "close-request" signal is connected to `before_close` handler.
+- 130: The "close-request" signal is connected to `before_close` handler.
 The fourth argument is called "user data" and it will be the second argument of the signal handler.
 So, `nb` is given to `before_close` as the second argument.
 
@@ -387,7 +387,7 @@ $ bash comp tfe1
 $ ./a.out taketori.txt`.
 ~~~
 
-Modify the contents and close the window.
+Modify the content and close the window.
 Make sure that the file is modified.
 
 Now we got a very simple editor.

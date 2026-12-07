@@ -353,14 +353,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
         “TextView.” “Tfe” serves as the prefix (or namespace), while
         “TextView” represents the object name.</li>
         <li>There are three different identifier patterns. TfeTextView
-        (camel case), tfe_text_view (this is used for functions) and
-        TFE_TEXT_VIEW (This is used to cast an object to
-        TfeTextView).</li>
+        (camel case), <code>tfe_text_view</code> (this is used for
+        functions) and <code>TFE_TEXT_VIEW</code> (This is used to cast
+        an object to TfeTextView).</li>
         <li>First, define the <code>TFE_TYPE_TEXT_VIEW</code> macro as
         <code>tfe_text_view_get_type()</code>. Macro names follow the
-        pattern (prefix)_TYPE_(object) and are written in uppercase. The
-        replacement text is always (prefix)_(object)_get_type () and are
-        written in lower case. This definition must be put before
+        pattern <code>(prefix)_TYPE_(object)</code> and are written in
+        uppercase. The replacement text is always
+        <code>(prefix)_(object)_get_type ()</code> and are written in
+        lower case. This definition must be put before
         <code>G_DECLARE_FINAL_TYPE</code> macro.</li>
         <li>The arguments of <code>G_DECLARE_FINAL_TYPE</code> macro are
         the child class name in camel case, lower case with underscore,
@@ -384,39 +385,40 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
         as a member.</li>
         <li><code>G_DEFINE_FINAL_TYPE</code> macro. The arguments are
         the child object name in camel case, lower case with underscore
-        and parent object type (prefix)_TYPE_(module). This macro is
-        mainly used to register the new class to the type system. The
-        type system is a base system of GObject. Every class has its own
-        type. The types of GObject, GtkWidget and TfeTextView are
-        <code>G_TYPE_OBJECT</code>, <code>GTK_TYPE_WIDGET</code> and
-        <code>TFE_TYPE_TEXT_VIEW</code> respectively. For example,
-        <code>TFE_TYPE_TEXT_VIEW</code> is a macro and it is expanded to
-        a function <code>tfe_text_view_get_type()</code>. It returns a
-        unique GType identifier representing the type within the
-        GObject.</li>
-        <li>The instance init function <code>tfe_text_view_init</code>
-        is called when the instance is created. It is the same as a
-        constructor in other object oriented languages.</li>
+        and parent object type <code>(prefix)_TYPE_(module)</code>. This
+        macro is mainly used to register the new class to the type
+        system. The type system is a base system of GObject. Every class
+        has its own type. The types of GObject, GtkWidget and
+        TfeTextView are <code>G_TYPE_OBJECT</code>,
+        <code>GTK_TYPE_WIDGET</code> and <code>TFE_TYPE_TEXT_VIEW</code>
+        respectively. For example, <code>TFE_TYPE_TEXT_VIEW</code> is a
+        macro and it is expanded to a function
+        <code>tfe_text_view_get_type()</code>. It returns a unique GType
+        identifier representing the type within the GObject.</li>
+        <li>The instance init function
+        <code>tfe_text_view_init ()</code> is called when the instance
+        is created. It is the same as a constructor in other object
+        oriented languages.</li>
         <li>The class init function
-        <code>tfe_text_view_class_init</code> is called when the class
-        is created.</li>
+        <code>tfe_text_view_class_init ()</code> is called when the
+        class is created.</li>
         <li>Some public functions can be located between
-        <code>tfe_text_view_class_init</code> and
-        <code>tfe_text_view_new</code> functions. Public functions are
-        open to other instances and they can be called anywhere in the
-        program. They are the same as public method in other object
+        <code>tfe_text_view_class_init ()</code> and
+        <code>tfe_text_view_new ()</code> functions. Public functions
+        are open to other instances and they can be called anywhere in
+        the program. They are the same as public method in other object
         oriented languages. The variable <code>tv</code> contains a
         pointer to the TfeTextView object (C structure). It has a member
         <code>file</code> and it is pointed to by
         <code>tv-&gt;file</code>.</li>
         <li>TfeTextView instance creation function is
-        <code>tfe_text_view_new</code>. Its name is
-        (prefix)_(object)_new. It uses <code>g_object_new</code>
-        function to create the instance. The arguments are
-        (prefix)_TYPE_(object), a list to initialize properties and
-        NULL. NULL is the end mark of the property list. No property is
-        initialized here. And the return value is cast to
-        GtkWidget.</li>
+        <code>tfe_text_view_new ()</code>. Its name is
+        <code>(prefix)_(object)_new</code>. It uses
+        <code>g_object_new ()</code> function to create the instance.
+        The arguments are <code>(prefix)_TYPE_(object)</code>, a list to
+        initialize properties and <code>NULL</code>. <code>NULL</code>
+        is the end mark of the property list. No property is initialized
+        here. And the return value is cast to GtkWidget.</li>
         </ul>
         <p>This program shows the overview of how to define a child
         class.</p>
@@ -429,19 +431,20 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
         editor updates files just before the window closes.</p>
         <p>GtkWindow emits the “close-request” signal when the close
         button is clicked. We will connect the signal and the handler
-        <code>before_close</code>. (A handler is a C function which is
-        connected to a signal.) The function <code>before_close</code>
-        is called when the signal “close-request” is emitted.</p>
+        <code>before_close ()</code>. (A handler is a C function which
+        is connected to a signal.) The function
+        <code>before_close ()</code> is called when the signal
+        “close-request” is emitted.</p>
         <div class="sourceCode" id="cb3"><pre
         class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>g_signal_connect <span class="op">(</span>win<span class="op">,</span> <span class="st">&quot;close-request&quot;</span><span class="op">,</span> G_CALLBACK <span class="op">(</span>before_close<span class="op">),</span> NULL<span class="op">);</span></span></code></pre></div>
         <p>The signal “close-request” is defined on the GtkWindow class
         and it is inherited by the descendant classes. The first
         argument <code>win</code> is a GtkApplicationWindow, which is
         the child class of the GtkWindow class. The macro
-        <code>g_signal_connect</code> connects the “close-request”
-        signal to the <code>before_close</code> handler. The handler
+        <code>g_signal_connect ()</code> connects the “close-request”
+        signal to the <code>before_close ()</code> handler. The handler
         needs <code>G_CALLBACK</code> cast. The
-        <code>before_close</code> function is as follows.</p>
+        <code>before_close ()</code> function is as follows.</p>
         <div class="sourceCode" id="cb4"><pre
         class="sourceCode numberSource c numberLines"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1"></a><span class="dt">static</span> gboolean</span>
 <span id="cb4-2"><a href="#cb4-2"></a>before_close <span class="op">(</span>GtkWindow <span class="op">*</span>win<span class="op">,</span> GtkWidget <span class="op">*</span>nb<span class="op">)</span> <span class="op">{</span></span>
@@ -475,36 +478,37 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb4-30"><a href="#cb4-30"></a><span class="op">}</span></span></code></pre></div>
         <p>The numbers on the left are line numbers.</p>
         <ul>
-        <li>15: The number of note book pages is assigned to
+        <li>14: The number of note book pages is assigned to
         <code>n</code>.</li>
-        <li>16-29: For loop with regard to the index to each page.</li>
-        <li>17-19: <code>scr</code>, <code>tv</code> and
+        <li>15-28: For loop with regard to the index to each page.</li>
+        <li>16-18: <code>scr</code>, <code>tv</code> and
         <code>file</code> hold the pointers to the GtkScrolledWindow,
         TfeTextView and GFile. The function
-        <code>tfe_text_view_get_file</code> returns the pointer to the
-        GFile instance that <code>tv</code> holds. The GFile instance is
-        owned by <code>tv</code>. The function will be shown later.</li>
-        <li>20-22: <code>tb</code> holds a pointer to the GtkTextBuffer
+        <code>tfe_text_view_get_file ()</code> returns the pointer to
+        the GFile instance that <code>tv</code> holds. The GFile
+        instance is owned by <code>tv</code>. The function will be shown
+        later.</li>
+        <li>19-21: <code>tb</code> holds a pointer to the GtkTextBuffer
         of the TfeTextView. The function
-        <code>gtk_text_buffer_get_bounds</code> assigns the start and
+        <code>gtk_text_buffer_get_bounds ()</code> assigns the start and
         end iterators of the buffer to <code>start_iter</code> and
         <code>end_iter</code> respectively. An iterator represents a
         specific position within the buffer. Then,
-        <code>gtk_text_buffer_get_text</code> returns the text between
-        <code>start_iter</code> and <code>end_iter</code>, which
+        <code>gtk_text_buffer_get_text ()</code> returns the text
+        between <code>start_iter</code> and <code>end_iter</code>, which
         encompasses the entire content of the buffer.</li>
-        <li>23-26: The text is saved to the file. If it fails, error
+        <li>22-25: The text is saved to the file. If it fails, error
         messages are displayed. The GError instance must be freed and
         the pointer <code>err</code> needs to be NULL for the next run
         in the loop.</li>
-        <li>27: <code>contents</code> are freed.</li>
-        <li>28: GFile is no longer needed. The function
-        <code>tfe_tet_view_set_file</code> decrements the reference
+        <li>26: <code>contents</code> are freed.</li>
+        <li>27: GFile is no longer needed. The function
+        <code>tfe_tet_view_set_file ()</code> decrements the reference
         count of the GFile within <code>tv</code> and replaces it with a
-        new GFile or NULL. Reference counts will be explained in a later
-        section (<a href="sec11.html">section 11</a>). When the
-        reference count reaches zero, the GFile instance is
-        automatically destroyed.</li>
+        new GFile or <code>NULL</code>. Reference counts will be
+        explained in a later section (<a href="sec11.html">section
+        11</a>). When the reference count reaches zero, the GFile
+        instance is automatically destroyed.</li>
         </ul>
         <h2 id="source-code-of-tfe1.c">Source code of tfe1.c</h2>
         <p>The following is the whole source code of
@@ -658,17 +662,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <span id="cb5-146"><a href="#cb5-146"></a>  <span class="cf">return</span> stat<span class="op">;</span></span>
 <span id="cb5-147"><a href="#cb5-147"></a><span class="op">}</span></span></code></pre></div>
         <ul>
-        <li>25-33: The function <code>tfe_text_view_set_file</code>
+        <li>25-33: The function <code>tfe_text_view_set_file ()</code>
         decreases the reference count of <code>tv-&gt;file</code> by one
-        (<code>g_object_unref</code>). This means <code>tv</code>
-        releases the GFile instance ownership. Then, the function
-        replaces <code>tv-&gt;file</code> with the new GFile
-        <code>f</code> or NULL. If it is a GFile, the function increases
-        the reference count of <code>f</code> by one and <code>tv</code>
+        (<code>g_object_unref ()</code>) if <code>tv-&gt;file</code> is
+        not <code>NULL</code>. This means <code>tv</code> releases the
+        GFile instance ownership. Then, the function replaces
+        <code>tv-&gt;file</code> with the new GFile <code>f</code> or
+        <code>NULL</code>. If it is a GFile, the function increases the
+        reference count of <code>f</code> by one and <code>tv</code>
         gets the ownership of <code>f</code>. For reference count, see
         <a href="sec11.html">Section 11</a> for further
         information.</li>
-        <li>131: The “close-request” signal is connected to
+        <li>130: The “close-request” signal is connected to
         <code>before_close</code> handler. The fourth argument is called
         “user data” and it will be the second argument of the signal
         handler. So, <code>nb</code> is given to
@@ -678,7 +683,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
         <pre><code>$ cd src/tfe
 $ bash comp tfe1
 $ ./a.out taketori.txt`.</code></pre>
-        <p>Modify the contents and close the window. Make sure that the
+        <p>Modify the content and close the window. Make sure that the
         file is modified.</p>
         <p>Now we got a very simple editor. It’s not smart. We need more
         features like open, save, saveas, change font and so on. We will
